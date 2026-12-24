@@ -1,0 +1,687 @@
+
+TrainerSailorHuey:
+	trainer SAILOR, HUEY1, EVENT_BEAT_SAILOR_HUEY, SailorHueySeenText, SailorHueyBeatenText, 0, .Script
+
+.Script:
+	writecode VAR_CALLERID, PHONE_SAILOR_HUEY
+	endifjustbattled
+	opentext
+	checkflag ENGINE_HUEY
+	iftrue .WantsBattle
+	checkcellnum PHONE_SAILOR_HUEY
+	iftrue .NumberAccepted
+	checkevent EVENT_HUEY_ASKED_FOR_PHONE_NUMBER
+	iftrue .AskedBefore
+	setevent EVENT_HUEY_ASKED_FOR_PHONE_NUMBER
+	scall .AskNumber1
+	jump .AskForNumber
+
+.AskedBefore:
+	scall .AskNumber2
+.AskForNumber:
+	askforphonenumber PHONE_SAILOR_HUEY
+	ifequal PHONE_CONTACTS_FULL, .PhoneFull
+	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
+	trainertotext SAILOR, HUEY1, MEM_BUFFER_0
+	scall .RegisteredNumber
+	jump .NumberAccepted
+
+.WantsBattle:
+	scall .Rematch
+	winlosstext SailorHueyBeatenText, 0
+	copybytetovar wHueyFightCount
+	ifequal 3, .Fight3
+	ifequal 2, .Fight2
+	ifequal 1, .Fight1
+	ifequal 0, .LoadFight0
+.Fight3:
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .LoadFight3
+.Fight2:
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .LoadFight2
+.Fight1:
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .LoadFight1
+.LoadFight0:
+	loadtrainer SAILOR, HUEY1
+	startbattle
+	reloadmapafterbattle
+	loadvar wHueyFightCount, 1
+	clearflag ENGINE_HUEY
+	end
+
+.LoadFight1:
+	loadtrainer SAILOR, HUEY2
+	startbattle
+	reloadmapafterbattle
+	loadvar wHueyFightCount, 2
+	clearflag ENGINE_HUEY
+	end
+
+.LoadFight2:
+	loadtrainer SAILOR, HUEY3
+	startbattle
+	reloadmapafterbattle
+	loadvar wHueyFightCount, 3
+	clearflag ENGINE_HUEY
+	end
+
+.LoadFight3:
+	loadtrainer SAILOR, HUEY4
+	startbattle
+	reloadmapafterbattle
+	clearflag ENGINE_HUEY
+	checkevent EVENT_HUEY_PROTEIN
+	iftrue .HasProtein
+	checkevent EVENT_GOT_PROTEIN_FROM_HUEY
+	iftrue .SkipGift
+	scall .RematchGift
+	verbosegiveitem PROTEIN
+	iffalse .PackFull
+	setevent EVENT_GOT_PROTEIN_FROM_HUEY
+	jump .NumberAccepted
+
+.SkipGift:
+	end
+
+.HasProtein:
+	opentext
+	writetext SailorHueyGiveProteinText
+	waitbutton
+	verbosegiveitem PROTEIN
+	iffalse .PackFull
+	clearevent EVENT_HUEY_PROTEIN
+	setevent EVENT_GOT_PROTEIN_FROM_HUEY
+	jump .NumberAccepted
+
+.AskNumber1:
+	jumpstd asknumber1m
+	end
+
+.AskNumber2:
+	jumpstd asknumber2m
+	end
+
+.RegisteredNumber:
+	jumpstd registerednumberm
+	end
+
+.NumberAccepted:
+	jumpstd numberacceptedm
+	end
+
+.NumberDeclined:
+	jumpstd numberdeclinedm
+	end
+
+.PhoneFull:
+	jumpstd phonefullm
+	end
+
+.Rematch:
+	jumpstd rematchm
+	end
+
+.PackFull:
+	setevent EVENT_HUEY_PROTEIN
+	jumpstd packfullm
+	end
+
+.RematchGift:
+	jumpstd rematchgiftm
+	end
+
+SailorHueySeenText:
+	text "¡Los hombres de"
+	line "mar siempre"
+	cont "quieren luchar!"
+	done
+
+SailorHueyBeatenText:
+	text "¡Urf!"
+	line "¡He perdido!"
+	done
+
+SailorHueyUnusedText:
+; unused
+	text "¡Qué poder!"
+	line "¿Te gustaría"
+
+	para "navegar conmigo"
+	line "por estos mares?"
+	done
+
+SailorHueyGiveProteinText:
+	text "¡Ja! ¡Tan"
+	line "especial como"
+	cont "siempre!"
+
+	para "De todas formas,"
+	line "aquí está la medi-"
+	cont "cina que buscabas."
+	done
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+TrainerBugCatcherArnie:
+	trainer BUG_CATCHER, ARNIE1, EVENT_BEAT_BUG_CATCHER_ARNIE, BugCatcherArnieSeenText, BugCatcherArnieBeatenText, 0, .Script
+
+.Script:
+	writecode VAR_CALLERID, PHONE_BUG_CATCHER_ARNIE
+	endifjustbattled
+	opentext
+	checkflag ENGINE_ARNIE
+	iftrue .WantsBattle
+	checkflag ENGINE_OSUNFISH_SWARM
+	iftrue .OsunfishSwarming
+	checkcellnum PHONE_BUG_CATCHER_ARNIE
+	iftrue Route35NumberAcceptedM
+	checkevent EVENT_ARNIE_ASKED_FOR_PHONE_NUMBER
+	iftrue .AskedAlready
+	writetext BugCatcherArnieAfterBattleText
+	buttonsound
+	setevent EVENT_ARNIE_ASKED_FOR_PHONE_NUMBER
+	scall Route35AskNumber1M
+	jump .AskForNumber
+
+.AskedAlready:
+	scall Route35AskNumber2M
+.AskForNumber:
+	askforphonenumber PHONE_BUG_CATCHER_ARNIE
+	ifequal PHONE_CONTACTS_FULL, Route35PhoneFullM
+	ifequal PHONE_CONTACT_REFUSED, Route35NumberDeclinedM
+	trainertotext BUG_CATCHER, ARNIE1, MEM_BUFFER_0
+	scall Route35RegisteredNumberM
+	jump Route35NumberAcceptedM
+
+.WantsBattle:
+	scall Route35RematchM
+	winlosstext BugCatcherArnieBeatenText, 0
+	copybytetovar wArnieFightCount
+	ifequal 4, .Fight4
+	ifequal 3, .Fight3
+	ifequal 2, .Fight2
+	ifequal 1, .Fight1
+	ifequal 0, .LoadFight0
+.Fight4:
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .LoadFight4
+.Fight3:
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .LoadFight3
+.Fight2:
+	checkflag ENGINE_FLYPOINT_BLACKTHORN
+	iftrue .LoadFight2
+.Fight1:
+	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
+	iftrue .LoadFight1
+.LoadFight0:
+	loadtrainer BUG_CATCHER, ARNIE1
+	startbattle
+	reloadmapafterbattle
+	loadvar wArnieFightCount, 1
+	clearflag ENGINE_ARNIE
+	end
+
+.LoadFight1:
+	loadtrainer BUG_CATCHER, ARNIE2
+	startbattle
+	reloadmapafterbattle
+	loadvar wArnieFightCount, 2
+	clearflag ENGINE_ARNIE
+	end
+
+.LoadFight2:
+	loadtrainer BUG_CATCHER, ARNIE3
+	startbattle
+	reloadmapafterbattle
+	loadvar wArnieFightCount, 3
+	clearflag ENGINE_ARNIE
+	end
+
+.LoadFight3:
+	loadtrainer BUG_CATCHER, ARNIE4
+	startbattle
+	reloadmapafterbattle
+	loadvar wArnieFightCount, 4
+	clearflag ENGINE_ARNIE
+	end
+
+.LoadFight4:
+	loadtrainer BUG_CATCHER, ARNIE5
+	startbattle
+	reloadmapafterbattle
+	clearflag ENGINE_ARNIE
+	end
+
+.OsunfishSwarming:
+	writetext BugCatcherArnieOsunfishText
+	waitbutton
+	closetext
+	end
+	
+BugCatcherArnieSeenText:
+	text "Iré a cualquier"
+	line "lugar donde haya"
+	cont "#MON bicho."
+	done
+
+BugCatcherArnieBeatenText:
+	text "¿Eh? No debería"
+	line "haber perdido…"
+	done
+
+BugCatcherArnieAfterBattleText:
+	text "Mi VENONAT ganó"
+	line "el Concurso de"
+
+	para "Captura de Bichos"
+	line "del PARQUE"
+	cont "NACIONAL."
+	done
+
+BugCatcherArnieOsunfishText:
+	text "Uauu… ¡Mira todos"
+	line "esos OSUNFISH!"
+
+	para "Estoy tan"
+	line "alucinado, que no"
+	cont "me puedo mover."
+	done
+
+
+
+
+	
+	
+	
+	
+
+
+
+
+
+
+
+	
+	
+	
+	
+	SWIMMERS HERE
+	
+
+TrainerSwimmerfSusie:
+	trainer SWIMMERF, SUSIE, EVENT_BEAT_SWIMMERF_SUSIE, SwimmerfSusieSeenText, SwimmerfSusieBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmerfSusieAfterBattleText
+	waitbutton
+	closetext
+	end
+
+
+
+TrainerSwimmerfKara:
+	trainer SWIMMERF, KARA, EVENT_BEAT_SWIMMERF_KARA, SwimmerfKaraSeenText, SwimmerfKaraBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmerfKaraAfterBattleText
+	waitbutton
+	closetext
+	end
+
+
+
+TrainerSwimmermCharlie:
+	trainer SWIMMERM, CHARLIE, EVENT_BEAT_SWIMMERM_CHARLIE, SwimmermCharlieSeenText, SwimmermCharlieBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmermCharlieAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSwimmermGeorge:
+	trainer SWIMMERM, GEORGE, EVENT_BEAT_SWIMMERM_GEORGE, SwimmermGeorgeSeenText, SwimmermGeorgeBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmermGeorgeAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSwimmermBerke:
+	trainer SWIMMERM, BERKE, EVENT_BEAT_SWIMMERM_BERKE, SwimmermBerkeSeenText, SwimmermBerkeBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmermBerkeAfterBattleText
+	waitbutton
+	closetext
+	end
+
+SwimmermCharlieSeenText:
+	text "Aquí el agua está"
+	line "templada. Estoy"
+	cont "muy a gusto."
+
+	para "¡Claro que lucharé"
+	line "contigo!"
+	done
+
+SwimmermCharlieBeatenText:
+	text "¡Vaya! ¡Estoy"
+	line "como una pasa!"
+	done
+
+SwimmermCharlieAfterBattleText:
+	text "¡Qué relajante es"
+	line "flotar así!"
+	done
+
+SwimmermGeorgeSeenText:
+	text "Estoy cansado. Si"
+	line "gano, ¿me prestas"
+	cont "tus #MON?"
+	done
+
+SwimmermGeorgeBeatenText:
+	text "Uf, uf…"
+	done
+
+SwimmermGeorgeAfterBattleText:
+	text "CIUDAD ORQUÍDEA"
+	line "está muy lejos."
+
+	para "Pero tampoco es"
+	line "fácil volver a"
+	cont "CIUDAD OLIVO."
+
+	para "¿Qué se puede"
+	line "hacer?"
+	done
+
+SwimmermBerkeSeenText:
+	text "¿Ves esas islas"
+	line "aisladas por"
+	cont "torbellinos?"
+
+	para "¡Tiene que haber"
+	line "un secreto!"
+	done
+
+SwimmermBerkeBeatenText:
+	text "¿Cuál es tu"
+	line "secreto?"
+	done
+
+SwimmermBerkeAfterBattleText:
+	text "Era de noche"
+	line "y llovía…"
+
+	para "Vi un #MON"
+	line "gigante volando"
+	cont "desde las islas."
+
+	para "Dejaba caer las"
+	line "plumas de sus"
+	cont "alas plateadas."
+	done
+
+
+
+
+SwimmerfSusieSeenText:
+	text "Estás tan elegante"
+	line "sobre tu #MON."
+	done
+
+SwimmerfSusieBeatenText:
+	text "He perdido…"
+	done
+
+SwimmerfSusieAfterBattleText:
+	text "¿No había una"
+	line "canción famosa"
+
+	para "sobre un niño que"
+	line "montaba un LAPRAS?"
+	done
+
+
+
+SwimmerfKaraSeenText:
+	text "Si necesitas"
+	line "descansar, flota"
+	cont "y déjate llevar"
+
+	para "por el viento, así"
+	line "no malgastarás tus"
+	cont "fuerzas."
+	done
+
+SwimmerfKaraBeatenText:
+	text "¡Oh! Tienes más"
+	line "energía que yo."
+	done
+
+SwimmerfKaraAfterBattleText:
+	text "He oído rugidos"
+	line "procedentes de"
+	cont "las ISLAS."
+	done
+
+
+
+	
+	object_event 13, 17, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfSusie, -1
+	object_event 12, 41, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 4, TrainerSwimmerfKara, -1
+	object_event 10,  9, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermCharlie, -1
+	object_event 15, 27, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermGeorge, -1
+	object_event 13, 45, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermBerke, -1
+	object_event 10, 14, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermKirk, -1
+	
+ END SWIMMERS
+ 
+ 
+ 
+
+FisherHenrySeenText:
+	text "¿Mi #MON?"
+	line "¡Recién pescado!"
+	done
+
+FisherHenryBeatenText:
+	text "¡Splash!"
+	done
+
+FisherHenryAfterText:
+	text "Los #MON"
+	line "recién atrapados"
+
+	para "no son comparables"
+	line "con los criados."
+	done
+	
+TrainerFisherHenry:
+	trainer FISHER, HENRY, EVENT_BEAT_FISHER_HENRY, FisherHenrySeenText, FisherHenryBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext FisherHenryAfterText
+	waitbutton
+	closetext
+	end
+	
+
+TrainerSwimmerfDiana:
+	trainer SWIMMERF, DIANA, EVENT_BEAT_SWIMMERF_DIANA, SwimmerfDianaSeenText, SwimmerfDianaBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmerfDianaAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSwimmerfBriana:
+	trainer SWIMMERF, BRIANA, EVENT_BEAT_SWIMMERF_BRIANA, SwimmerfBrianaSeenText, SwimmerfBrianaBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmerfBrianaAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSwimmermParker:
+	trainer SWIMMERM, PARKER, EVENT_BEAT_SWIMMERM_PARKER, SwimmermParkerSeenText, SwimmermParkerBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SwimmermParkerAfterBattleText
+	waitbutton
+	closetext
+	end
+	
+
+TrainerPsychicFranklin:
+	trainer PSYCHIC_T, FRANKLIN, EVENT_BEAT_PSYCHIC_FRANKLIN, PsychicFranklinSeenText, PsychicFranklinBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PsychicFranklinAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerPsychicJared:
+	trainer PSYCHIC_T, JARED, EVENT_BEAT_PSYCHIC_JARED, PsychicJaredSeenText, PsychicJaredBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PsychicJaredAfterBattleText
+	waitbutton
+	closetext
+	end
+
+
+PsychicHermanSeenText:
+	text "…"
+	done
+
+PsychicHermanBeatenText:
+	text "…"
+	done
+
+PsychicHermanAfterBattleText:
+	text "…"
+
+	para "Perdí cuando tenía"
+	line "los ojos cerrados."
+	done
+
+
+TrainerPsychicHerman:
+	trainer PSYCHIC_T, HERMAN, EVENT_BEAT_PSYCHIC_HERMAN, PsychicHermanSeenText, PsychicHermanBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PsychicHermanAfterBattleText
+	waitbutton
+	closetext
+	end
+
+
+	object_event 28,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerPsychicHerman, -1
+
+TrainerPokemaniacBen:
+	trainer POKEMANIAC, BEN, EVENT_BEAT_POKEMANIAC_BEN, PokemaniacBenSeenText, PokemaniacBenBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PokemaniacBenAfterBattleText
+	waitbutton
+	closetext
+	end
+	
+PokemaniacBenSeenText:
+	text "¡Me encantan los"
+	line "#MON!"
+
+	para "¡Ésa es la razón"
+	line "por la que empecé"
+
+	para "a coleccionar"
+	line "#MON!"
+	done
+
+PokemaniacBenBeatenText:
+	text "¿Cómo me has"
+	line "podido hacer esto?"
+	done
+
+PokemaniacBenAfterBattleText:
+	text "¿Que qué me gusta"
+	line "además de los"
+	cont "#MON?"
+
+	para "Oír a ROSA en la"
+	line "radio. ¡Seguro que"
+	cont "es muy guapa!"
+	done
+	
+	object_event 15, 15, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 1, TrainerPokemaniacBen, -1
+
