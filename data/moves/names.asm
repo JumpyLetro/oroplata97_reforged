@@ -49,7 +49,7 @@ MoveNames::
 	db "SUPERSÓNICO@"
 	db "BOMBA SÓNICA@"
 	db "ANULACIÓN@"
-	db "ACID@"
+	db "ÁCIDO@"
 	db "ASCUAS@"
 	db "LANZALLAMAS@"
 	db "NEBLINA@"
