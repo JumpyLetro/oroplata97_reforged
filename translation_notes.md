@@ -4,6 +4,12 @@
 - Cambios menores en el script de la historia, en aquellos textos que no varían su contenido respecto a la traducción de la versión oficial de Oro y Plata
 - Corregido el orden de la Clase y el nombre de los Entrenadores. Ejemplo: CHANO JOVEN → JOVEN CHANO
 
+### Cambios respecto al contenido Gold97
+
+- Cambios en el nombre de algunos pueblos y ciudades a nombres más coherentes en español. Ejemplo: CIUDAD TEKNOS → CIUDAD PUNTERA.
+- Traducción de todos los nombres de los Pokémon al español y al japonés, incluidos los Betamon. Ejemplo: SPEAROW -> OGRIÓN.
+- Desde el menú OPCIÓN del juego se puede configurar en cualquier momento el idioma de los nombres. 
+
 ### Clases de Entrenador
 
 | Original | Reemplazo |
