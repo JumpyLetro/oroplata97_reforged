@@ -92,8 +92,6 @@
 
 ### Pueblos y ciudades
 
-### Pueblos y ciudades
-
 | Original | Reemplazo | Inspiración real |
 | ------ | ------ | ------ |
 | SILENT TOWN | PUEBLO SILENTE | Shizuoka |
