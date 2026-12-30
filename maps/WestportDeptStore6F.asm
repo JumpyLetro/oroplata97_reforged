@@ -155,8 +155,8 @@ WestportDeptStore6FBirdText_ENG:
 	done
 
 WestportDeptStore6FBirdText_ESP:
-	text "GANSEÑORA:"
-	line "¡Ñoora!"
+	text "GANSEÑO:"
+	line "¡Seeño!"
 	done
 
 GoldenrodVendingText:

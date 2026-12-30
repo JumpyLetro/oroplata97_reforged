@@ -304,7 +304,7 @@ MainMenu_PrintCurrentTimeAndDay:
 	
 	
 .VersionNumberPrint:
-	db "  v1.0.0@"
+	db "  v1.0.1@"
 
 
 .Days:
